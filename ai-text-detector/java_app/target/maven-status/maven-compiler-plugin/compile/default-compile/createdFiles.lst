@@ -1,0 +1,9 @@
+com\detector\db\HistoryRecord.class
+com\detector\ui\MainFrame$1.class
+com\detector\Main.class
+com\detector\service\Prediction.class
+com\detector\service\PredictionClient.class
+com\detector\ui\MainFrame.class
+com\detector\ui\MainFrame$2.class
+com\detector\ui\MainFrame$3.class
+com\detector\db\HistoryDao.class
