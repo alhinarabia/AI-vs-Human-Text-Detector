@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI vs Human Text Detector</title>
+  <meta name="description" content="Detect AI-generated vs human-written text with TF-IDF, sentence embeddings, and a blended ensemble." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">◈</span> HumanOrAI
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#models">Models</a>
+        <a href="#how">How it works</a>
+        <a href="#demo" class="nav-cta">Try Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <span class="pill">Machine Learning · Text Classification</span>
+      <h1>Is it <span class="grad">human</span> or <span class="grad-2">AI</span>?</h1>
+      <p class="hero-sub">
+        A text forensics model that separates human writing from machine-generated
+        text using TF-IDF n-grams, transformer embeddings, and a blended ensemble.
+      </p>
+      <div class="hero-actions">
+        <a href="#demo" class="btn btn-primary">Test a Sentence</a>
+        <a href="#features" class="btn btn-ghost">Explore the Model</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">~97%</span><span class="stat-label">F1 Score</span></div>
+        <div class="stat"><span class="stat-num">5-Fold</span><span class="stat-label">Cross-Validated</span></div>
+        <div class="stat"><span class="stat-num">4</span><span class="stat-label">Models Compared</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="section-head">
+      <span class="eyebrow">Capabilities</span>
+      <h2>Built for real text signals</h2>
+      <p>Every step of the pipeline is designed to catch the subtle stylistic fingerprints that separate human and AI writing.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">🧹</div>
+        <h3>Clean Data Pipeline</h3>
+        <p>Handles missing values, duplicates, duplicate texts, and label conflicts before training — preventing leakage.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🔠</div>
+        <h3>TF-IDF N-Grams</h3>
+        <p>Word (1–2) and character (1–5) n-grams that keep case and punctuation, since style is a strong clue.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🧠</div>
+        <h3>Sentence Embeddings</h3>
+        <p>Dense representations from <em>all-mpnet-base-v2</em> with a graceful fallback to TF-IDF.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⚖️</div>
+        <h3>Blended Ensemble</h3>
+        <p>A 50/50 blend of TF-IDF and embedding probabilities for stronger, more stable predictions.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">📊</div>
+        <h3>Cross-Validation</h3>
+        <p>Stratified 5-fold CV with F1 scoring for reliable, reproducible evaluation.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Adversarial Validation</h3>
+        <p>Train-vs-test AUC checks reveal distribution shift between splits before it hurts results.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Models -->
+  <section class="section section-alt" id="models">
+    <div class="section-head">
+      <span class="eyebrow">Model Roster</span>
+      <h2>Four models, one verdict</h2>
+    </div>
+    <div class="model-grid">
+      <div class="model"><span class="model-tag">Linear</span><h3>TF-IDF + LinearSVC</h3><p>Sparse n-gram features paired with a fast linear SVM.</p></div>
+      <div class="model"><span class="model-tag">Probabilistic</span><h3>TF-IDF + LogReg</h3><p>Logistic regression on the same rich sparse features.</p></div>
+      <div class="model"><span class="model-tag">Dense</span><h3>Embeddings + LogReg</h3><p>Transformer sentence embeddings with logistic regression.</p></div>
+      <div class="model featured"><span class="model-tag tag-accent">Ensemble</span><h3>Blended Model</h3><p>Average of TF-IDF and embedding probabilities — the final predictor.</p></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how">
+    <div class="section-head">
+      <span class="eyebrow">Pipeline</span>
+      <h2>How it works</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step-num">01</span><h3>Load & Clean</h3><p>Read train/test CSVs, drop duplicate texts, resolve label conflicts.</p></div>
+      <div class="step"><span class="step-num">02</span><h3>Encode Labels</h3><p>Map text labels to binary: 1 = AI, 0 = human.</p></div>
+      <div class="step"><span class="step-num">03</span><h3>Engineer Features</h3><p>Extract TF-IDF n-grams and dense sentence embeddings.</p></div>
+      <div class="step"><span class="step-num">04</span><h3>Train & Blend</h3><p>Compare models with 5-fold CV, then blend the best signals.</p></div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section class="section section-demo" id="demo">
+    <div class="demo-card">
+      <span class="eyebrow">Live Preview</span>
+      <h2>Drop in a sentence</h2>
+      <p>Paste text below to see how the detector frames its verdict.</p>
+      <textarea id="demoInput" placeholder="Type or paste a paragraph here..."></textarea>
+      <button class="btn btn-primary" id="demoBtn">Analyze Text</button>
+      <div class="demo-result" id="demoResult" hidden>
+        <div class="result-bar"><div class="result-fill" id="resultFill"></div></div>
+        <p id="resultText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand"><span class="brand-mark">◈</span> HumanOrAI</div>
+      <p>Open-source text forensics · Built with scikit-learn & sentence-transformers</p>
+      <p class="footer-fine">MIT License · Demo values are illustrative</p>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('demoBtn');
+    const out = document.getElementById('demoResult');
+    const fill = document.getElementById('resultFill');
+    const txt = document.getElementById('resultText');
+
+    btn.addEventListener('click', async () => {
+      const v = document.getElementById('demoInput').value.trim();
+      if (!v) { alert('Please enter some text first.'); return; }
+      btn.textContent = 'Analyzing...';
+      btn.disabled = true;
+      out.hidden = false;
+      try {
+        const res = await fetch('/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: v })
+        });
+        const data = await res.json();
+        const pct = Math.round((data.probability ?? 0) * 100);
+        const aiScore = data.label === 'AI' ? pct : 100 - pct;
+        fill.style.width = Math.max(6, aiScore) + '%';
+        fill.style.background = data.label === 'AI'
+          ? 'linear-gradient(90deg,#7c3aed,#ec4899)'
+          : 'linear-gradient(90deg,#06b6d4,#22c55e)';
+        txt.textContent = data.label === 'AI'
+          ? 'Likely AI-generated — confidence ' + pct + '%.'
+          : 'Likely human-written — confidence ' + (100 - pct) + '%.';
+      } catch (e) {
+        txt.textContent = 'Could not reach the model API. Is the backend running?';
+      }
+      btn.textContent = 'Analyze Text';
+      btn.disabled = false;
+    });
+  </script>
+
+</body>
+</html>
